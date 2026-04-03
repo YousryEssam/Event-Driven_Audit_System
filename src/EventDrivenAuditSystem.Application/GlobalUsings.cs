@@ -12,3 +12,4 @@ global using EventDrivenAuditSystem.Domain.Interfaces.UoW;
 global using EventDrivenAuditSystem.Application.Features.Users.Common;
 global using EventDrivenAuditSystem.Application.Features.Courses.Common;
 global using EventDrivenAuditSystem.Application.Features.Enrollments.Common;
+global using EventDrivenAuditSystem.Application.Features.AuditLogs.Common;
