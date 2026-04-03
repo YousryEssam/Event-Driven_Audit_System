@@ -2,6 +2,7 @@
 global using EventDrivenAuditSystem.Application;
 global using EventDrivenAuditSystem.Infrastructure;
 global using EventDrivenAuditSystem.Infrastructure.Persistence;
+global using EventDrivenAuditSystem.Domain.Enums;
 global using EventDrivenAuditSystem.Application.Features.Users.Commands.CreateUser;
 global using EventDrivenAuditSystem.Application.Features.Users.Commands.DeleteUser;
 global using EventDrivenAuditSystem.Application.Features.Users.Commands.UpdateUser;
@@ -12,8 +13,14 @@ global using EventDrivenAuditSystem.Application.Features.Courses.Commands.Delete
 global using EventDrivenAuditSystem.Application.Features.Courses.Commands.UpdateCourse;
 global using EventDrivenAuditSystem.Application.Features.Courses.Queries.GetCourseById;
 global using EventDrivenAuditSystem.Application.Features.Courses.Queries.GetCourses;
+global using EventDrivenAuditSystem.Application.Features.Enrollments.Commands.CreateEnrollment;
+global using EventDrivenAuditSystem.Application.Features.Enrollments.Commands.DeleteEnrollment;
+global using EventDrivenAuditSystem.Application.Features.Enrollments.Commands.UpdateEnrollment;
+global using EventDrivenAuditSystem.Application.Features.Enrollments.Queries.GetEnrollmentById;
+global using EventDrivenAuditSystem.Application.Features.Enrollments.Queries.GetEnrollments;
 global using FluentValidation;
 global using MediatR;
 global using Microsoft.AspNetCore.Mvc;
 global using EventDrivenAuditSystem.WebApi.Contracts.Users.Requests;
 global using EventDrivenAuditSystem.WebApi.Contracts.Courses.Requests;
+global using EventDrivenAuditSystem.WebApi.Contracts.Enrollments.Requests;
