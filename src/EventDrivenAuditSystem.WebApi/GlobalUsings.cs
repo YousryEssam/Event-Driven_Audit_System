@@ -1,1 +1,4 @@
-﻿
+﻿global using Microsoft.EntityFrameworkCore;
+global using EventDrivenAuditSystem.Application;
+global using EventDrivenAuditSystem.Infrastructure;
+global using EventDrivenAuditSystem.Infrastructure.Persistence;
