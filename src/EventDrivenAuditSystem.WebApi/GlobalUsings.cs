@@ -7,7 +7,13 @@ global using EventDrivenAuditSystem.Application.Features.Users.Commands.DeleteUs
 global using EventDrivenAuditSystem.Application.Features.Users.Commands.UpdateUser;
 global using EventDrivenAuditSystem.Application.Features.Users.Queries.GetUserById;
 global using EventDrivenAuditSystem.Application.Features.Users.Queries.GetUsers;
+global using EventDrivenAuditSystem.Application.Features.Courses.Commands.CreateCourse;
+global using EventDrivenAuditSystem.Application.Features.Courses.Commands.DeleteCourse;
+global using EventDrivenAuditSystem.Application.Features.Courses.Commands.UpdateCourse;
+global using EventDrivenAuditSystem.Application.Features.Courses.Queries.GetCourseById;
+global using EventDrivenAuditSystem.Application.Features.Courses.Queries.GetCourses;
 global using FluentValidation;
 global using MediatR;
 global using Microsoft.AspNetCore.Mvc;
 global using EventDrivenAuditSystem.WebApi.Contracts.Users.Requests;
+global using EventDrivenAuditSystem.WebApi.Contracts.Courses.Requests;
