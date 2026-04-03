@@ -9,3 +9,4 @@ global using EventDrivenAuditSystem.Domain.Interfaces.UoW;
 
 
 global using EventDrivenAuditSystem.Application.Features.Users.Common;
+global using EventDrivenAuditSystem.Application.Features.Courses.Common;
