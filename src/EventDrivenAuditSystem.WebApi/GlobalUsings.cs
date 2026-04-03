@@ -18,6 +18,10 @@ global using EventDrivenAuditSystem.Application.Features.Enrollments.Commands.De
 global using EventDrivenAuditSystem.Application.Features.Enrollments.Commands.UpdateEnrollment;
 global using EventDrivenAuditSystem.Application.Features.Enrollments.Queries.GetEnrollmentById;
 global using EventDrivenAuditSystem.Application.Features.Enrollments.Queries.GetEnrollments;
+global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogById;
+global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogs;
+global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogsByEntity;
+global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogsByUserId;
 global using FluentValidation;
 global using MediatR;
 global using Microsoft.AspNetCore.Mvc;
