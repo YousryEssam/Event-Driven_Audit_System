@@ -3,10 +3,12 @@ namespace EventDrivenAuditSystem.Application.Features.Enrollments.Commands.Creat
 public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrollmentCommand, Guid>
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IAuditLogEventQueue _auditQueue;
 
-    public CreateEnrollmentCommandHandler(IUnitOfWork unitOfWork)
+    public CreateEnrollmentCommandHandler(IUnitOfWork unitOfWork, IAuditLogEventQueue auditQueue)
     {
         _unitOfWork = unitOfWork;
+        _auditQueue = auditQueue;
     }
 
     public async Task<Guid> Handle(CreateEnrollmentCommand request, CancellationToken cancellationToken)
@@ -31,16 +33,31 @@ public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrol
             throw new ValidationException("User is already enrolled in this course.");
         }
 
+        var enrolledAt = DateTime.UtcNow;
+
         var enrollment = new Enrollment
         {
             UserId = request.UserId,
             CourseId = request.CourseId,
             Status = request.Status,
-            EnrolledAt = DateTime.UtcNow
+            EnrolledAt = enrolledAt
         };
 
         await _unitOfWork.Enrollments.AddAsync(enrollment, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        _auditQueue.Enqueue(new AuditLogEvent(
+            request.UserId,
+            enrollment.Id,
+            AuditActions.Enrollment.Enroll,
+            nameof(Enrollment),
+            DateTime.UtcNow,
+            JsonSerializer.Serialize(new
+            {
+                request.CourseId,
+                request.Status,
+                EnrolledAt = enrolledAt
+            })));
 
         return enrollment.Id;
     }

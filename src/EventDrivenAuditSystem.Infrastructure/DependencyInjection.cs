@@ -7,7 +7,11 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
 
-        services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddDbContextPool<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+
+        services.AddSingleton<IAuditLogEventQueue, InMemoryAuditLogEventQueue>();
+        services.AddHostedService<AuditLogBackgroundService>();
+
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ICourseRepository, CourseRepository>();
