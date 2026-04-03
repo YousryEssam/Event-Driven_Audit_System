@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EventDrivenAuditSystem.Application/EventDrivenAuditSystem.Application.csproj" />
+    <Project Path="src/EventDrivenAuditSystem.Domain/EventDrivenAuditSystem.Domain.csproj" />
+    <Project Path="src/EventDrivenAuditSystem.Infrastructure/EventDrivenAuditSystem.Infrastructure.csproj" />
+    <Project Path="src/EventDrivenAuditSystem.WebApi/EventDrivenAuditSystem.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EventDrivenAuditSystem.Application.UnitTests/EventDrivenAuditSystem.Application.UnitTests.csproj" />
+  </Folder>
+</Solution>
