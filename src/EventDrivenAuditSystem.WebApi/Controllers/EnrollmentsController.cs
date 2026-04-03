@@ -28,18 +28,11 @@ public sealed class EnrollmentsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateEnrollmentRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var id = await _sender.Send(
-                new CreateEnrollmentCommand(request.UserId, request.CourseId, request.Status),
-                cancellationToken);
+        var result = await _sender.Send(
+            new CreateEnrollmentCommand(request.UserId, request.CourseId, request.Status),
+            cancellationToken);
 
-            return CreatedAtAction(nameof(GetById), new { id }, new { id });
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
+        return result.ToActionResult(this, id => CreatedAtAction(nameof(GetById), new { id }, new { id }));
     }
 
     [HttpPut("{id:guid}")]
@@ -50,24 +43,17 @@ public sealed class EnrollmentsController : ControllerBase
             return BadRequest("Route id does not match payload id.");
         }
 
-        try
-        {
-            var updated = await _sender.Send(
-                new UpdateEnrollmentCommand(request.Id, request.UserId, request.CourseId, request.Status),
-                cancellationToken);
+        var result = await _sender.Send(
+            new UpdateEnrollmentCommand(request.Id, request.UserId, request.CourseId, request.Status),
+            cancellationToken);
 
-            return updated ? NoContent() : NotFound();
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
+        return result.ToActionResult(this, () => NoContent());
     }
 
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {
-        var deleted = await _sender.Send(new DeleteEnrollmentCommand(id), cancellationToken);
-        return deleted ? NoContent() : NotFound();
+        var result = await _sender.Send(new DeleteEnrollmentCommand(id), cancellationToken);
+        return result.ToActionResult(this, () => NoContent());
     }
 }

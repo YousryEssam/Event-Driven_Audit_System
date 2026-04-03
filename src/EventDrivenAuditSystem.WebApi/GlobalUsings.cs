@@ -1,5 +1,6 @@
 ﻿global using Microsoft.EntityFrameworkCore;
 global using EventDrivenAuditSystem.Application;
+global using EventDrivenAuditSystem.Application.Common.Results;
 global using EventDrivenAuditSystem.Infrastructure;
 global using EventDrivenAuditSystem.Infrastructure.Persistence;
 global using EventDrivenAuditSystem.Domain.Enums;
@@ -22,9 +23,11 @@ global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAu
 global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogs;
 global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogsByEntity;
 global using EventDrivenAuditSystem.Application.Features.AuditLogs.Queries.GetAuditLogsByUserId;
+global using EventDrivenAuditSystem.WebApi.Common.Results;
 global using FluentValidation;
 global using MediatR;
 global using Microsoft.AspNetCore.Mvc;
 global using EventDrivenAuditSystem.WebApi.Contracts.Users.Requests;
 global using EventDrivenAuditSystem.WebApi.Contracts.Courses.Requests;
 global using EventDrivenAuditSystem.WebApi.Contracts.Enrollments.Requests;
+global using Microsoft.AspNetCore.Diagnostics;

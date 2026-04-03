@@ -28,15 +28,8 @@ public sealed class UsersController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateUserRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var id = await _sender.Send(new CreateUserCommand(request.FullName, request.Email), cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id }, new { id });
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
+        var result = await _sender.Send(new CreateUserCommand(request.FullName, request.Email), cancellationToken);
+        return result.ToActionResult(this, id => CreatedAtAction(nameof(GetById), new { id }, new { id }));
     }
 
     [HttpPut("{id:guid}")]
@@ -47,21 +40,14 @@ public sealed class UsersController : ControllerBase
             return BadRequest("Route id does not match payload id.");
         }
 
-        try
-        {
-            var updated = await _sender.Send(new UpdateUserCommand(request.Id, request.FullName, request.Email), cancellationToken);
-            return updated ? NoContent() : NotFound();
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
+        var result = await _sender.Send(new UpdateUserCommand(request.Id, request.FullName, request.Email), cancellationToken);
+        return result.ToActionResult(this, () => NoContent());
     }
 
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {
-        var deleted = await _sender.Send(new DeleteUserCommand(id), cancellationToken);
-        return deleted ? NoContent() : NotFound();
+        var result = await _sender.Send(new DeleteUserCommand(id), cancellationToken);
+        return result.ToActionResult(this, () => NoContent());
     }
 }
