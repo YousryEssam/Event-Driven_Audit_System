@@ -5,8 +5,10 @@ global using Microsoft.Extensions.DependencyInjection;
 
 // Domain layer usings
 global using EventDrivenAuditSystem.Domain.Entities;
+global using EventDrivenAuditSystem.Domain.Enums;
 global using EventDrivenAuditSystem.Domain.Interfaces.UoW;
 
 
 global using EventDrivenAuditSystem.Application.Features.Users.Common;
 global using EventDrivenAuditSystem.Application.Features.Courses.Common;
+global using EventDrivenAuditSystem.Application.Features.Enrollments.Common;
