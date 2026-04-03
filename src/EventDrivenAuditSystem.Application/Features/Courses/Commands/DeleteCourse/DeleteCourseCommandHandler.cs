@@ -1,6 +1,6 @@
 namespace EventDrivenAuditSystem.Application.Features.Courses.Commands.DeleteCourse;
 
-public sealed class DeleteCourseCommandHandler : IRequestHandler<DeleteCourseCommand, bool>
+public sealed class DeleteCourseCommandHandler : IRequestHandler<DeleteCourseCommand, Result>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -9,17 +9,17 @@ public sealed class DeleteCourseCommandHandler : IRequestHandler<DeleteCourseCom
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<bool> Handle(DeleteCourseCommand request, CancellationToken cancellationToken)
+    public async Task<Result> Handle(DeleteCourseCommand request, CancellationToken cancellationToken)
     {
         var course = await _unitOfWork.Courses.GetByIdAsync(request.Id, cancellationToken);
         if (course is null)
         {
-            return false;
+            return Result.NotFound("Course was not found.");
         }
 
         _unitOfWork.Courses.Delete(course);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return true;
+        return Result.Success();
     }
 }

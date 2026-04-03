@@ -1,6 +1,6 @@
 namespace EventDrivenAuditSystem.Application.Features.Enrollments.Commands.UpdateEnrollment;
 
-public sealed class UpdateEnrollmentCommandHandler : IRequestHandler<UpdateEnrollmentCommand, bool>
+public sealed class UpdateEnrollmentCommandHandler : IRequestHandler<UpdateEnrollmentCommand, Result>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -9,24 +9,24 @@ public sealed class UpdateEnrollmentCommandHandler : IRequestHandler<UpdateEnrol
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<bool> Handle(UpdateEnrollmentCommand request, CancellationToken cancellationToken)
+    public async Task<Result> Handle(UpdateEnrollmentCommand request, CancellationToken cancellationToken)
     {
         var enrollment = await _unitOfWork.Enrollments.GetByIdAsync(request.Id, cancellationToken);
         if (enrollment is null)
         {
-            return false;
+            return Result.NotFound("Enrollment was not found.");
         }
 
         var userExists = await _unitOfWork.Users.ExistsAsync(request.UserId, cancellationToken);
         if (!userExists)
         {
-            throw new ValidationException("User does not exist.");
+            return Result.NotFound("User does not exist.");
         }
 
         var courseExists = await _unitOfWork.Courses.ExistsAsync(request.CourseId, cancellationToken);
         if (!courseExists)
         {
-            throw new ValidationException("Course does not exist.");
+            return Result.NotFound("Course does not exist.");
         }
 
         var enrollmentPairChanged = enrollment.UserId != request.UserId || enrollment.CourseId != request.CourseId;
@@ -37,7 +37,7 @@ public sealed class UpdateEnrollmentCommandHandler : IRequestHandler<UpdateEnrol
 
             if (alreadyEnrolled)
             {
-                throw new ValidationException("User is already enrolled in this course.");
+                return Result.Conflict("User is already enrolled in this course.");
             }
         }
 
@@ -48,6 +48,6 @@ public sealed class UpdateEnrollmentCommandHandler : IRequestHandler<UpdateEnrol
         _unitOfWork.Enrollments.Update(enrollment);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return true;
+        return Result.Success();
     }
 }

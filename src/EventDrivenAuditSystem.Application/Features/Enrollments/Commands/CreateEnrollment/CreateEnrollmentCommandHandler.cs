@@ -1,6 +1,6 @@
 namespace EventDrivenAuditSystem.Application.Features.Enrollments.Commands.CreateEnrollment;
 
-public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrollmentCommand, Guid>
+public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrollmentCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IAuditLogEventQueue _auditQueue;
@@ -11,18 +11,18 @@ public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrol
         _auditQueue = auditQueue;
     }
 
-    public async Task<Guid> Handle(CreateEnrollmentCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(CreateEnrollmentCommand request, CancellationToken cancellationToken)
     {
         var userExists = await _unitOfWork.Users.ExistsAsync(request.UserId, cancellationToken);
         if (!userExists)
         {
-            throw new ValidationException("User does not exist.");
+            return Result<Guid>.NotFound("User does not exist.");
         }
 
         var courseExists = await _unitOfWork.Courses.ExistsAsync(request.CourseId, cancellationToken);
         if (!courseExists)
         {
-            throw new ValidationException("Course does not exist.");
+            return Result<Guid>.NotFound("Course does not exist.");
         }
 
         var alreadyEnrolled = await _unitOfWork.Enrollments
@@ -30,7 +30,7 @@ public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrol
 
         if (alreadyEnrolled)
         {
-            throw new ValidationException("User is already enrolled in this course.");
+            return Result<Guid>.Conflict("User is already enrolled in this course.");
         }
 
         var enrolledAt = DateTime.UtcNow;
@@ -59,6 +59,6 @@ public sealed class CreateEnrollmentCommandHandler : IRequestHandler<CreateEnrol
                 EnrolledAt = enrolledAt
             })));
 
-        return enrollment.Id;
+        return Result<Guid>.Success(enrollment.Id);
     }
 }

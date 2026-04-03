@@ -1,6 +1,6 @@
 namespace EventDrivenAuditSystem.Application.Features.Courses.Commands.UpdateCourse;
 
-public sealed class UpdateCourseCommandHandler : IRequestHandler<UpdateCourseCommand, bool>
+public sealed class UpdateCourseCommandHandler : IRequestHandler<UpdateCourseCommand, Result>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -9,12 +9,12 @@ public sealed class UpdateCourseCommandHandler : IRequestHandler<UpdateCourseCom
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<bool> Handle(UpdateCourseCommand request, CancellationToken cancellationToken)
+    public async Task<Result> Handle(UpdateCourseCommand request, CancellationToken cancellationToken)
     {
         var course = await _unitOfWork.Courses.GetByIdAsync(request.Id, cancellationToken);
         if (course is null)
         {
-            return false;
+            return Result.NotFound("Course was not found.");
         }
 
         course.Title = request.Title.Trim();
@@ -24,6 +24,6 @@ public sealed class UpdateCourseCommandHandler : IRequestHandler<UpdateCourseCom
         _unitOfWork.Courses.Update(course);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return true;
+        return Result.Success();
     }
 }

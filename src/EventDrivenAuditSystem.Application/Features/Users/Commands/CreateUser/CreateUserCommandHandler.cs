@@ -1,7 +1,6 @@
 ﻿namespace EventDrivenAuditSystem.Application.Features.Users.Commands.CreateUser;
 
-
-public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Guid>
+public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -10,7 +9,7 @@ public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Guid> Handle(CreateUserCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim();
         var fullName = request.FullName.Trim();
@@ -18,7 +17,7 @@ public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand
         var existingUser = await _unitOfWork.Users.GetByEmailAsync(email, cancellationToken);
         if (existingUser is not null)
         {
-            throw new ValidationException("A user with this email already exists.");
+            return Result<Guid>.Conflict("A user with this email already exists.");
         }
 
         var user = new User
@@ -30,6 +29,6 @@ public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand
         await _unitOfWork.Users.AddAsync(user, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return user.Id;
+        return Result<Guid>.Success(user.Id);
     }
 }
