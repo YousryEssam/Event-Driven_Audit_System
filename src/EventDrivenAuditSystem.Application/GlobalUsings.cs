@@ -3,3 +3,9 @@ global using MediatR;
 global using FluentValidation;
 global using Microsoft.Extensions.DependencyInjection;
 
+// Domain layer usings
+global using EventDrivenAuditSystem.Domain.Entities;
+global using EventDrivenAuditSystem.Domain.Interfaces.UoW;
+
+
+global using EventDrivenAuditSystem.Application.Features.Users.Common;
