@@ -2,3 +2,12 @@
 global using EventDrivenAuditSystem.Application;
 global using EventDrivenAuditSystem.Infrastructure;
 global using EventDrivenAuditSystem.Infrastructure.Persistence;
+global using EventDrivenAuditSystem.Application.Features.Users.Commands.CreateUser;
+global using EventDrivenAuditSystem.Application.Features.Users.Commands.DeleteUser;
+global using EventDrivenAuditSystem.Application.Features.Users.Commands.UpdateUser;
+global using EventDrivenAuditSystem.Application.Features.Users.Queries.GetUserById;
+global using EventDrivenAuditSystem.Application.Features.Users.Queries.GetUsers;
+global using FluentValidation;
+global using MediatR;
+global using Microsoft.AspNetCore.Mvc;
+global using EventDrivenAuditSystem.WebApi.Contracts.Users.Requests;
