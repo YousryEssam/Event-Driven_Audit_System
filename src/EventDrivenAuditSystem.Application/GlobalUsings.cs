@@ -14,6 +14,7 @@ global using EventDrivenAuditSystem.Domain.Constants;
 
 // Application layer usings
 global using EventDrivenAuditSystem.Application.Common.Auditing;
+global using EventDrivenAuditSystem.Application.Common.Results;
 
 global using EventDrivenAuditSystem.Application.Features.Users.Common;
 global using EventDrivenAuditSystem.Application.Features.Courses.Common;
