@@ -8,5 +8,10 @@ global using Microsoft.Extensions.DependencyInjection;
 global using EventDrivenAuditSystem.Application.Common.Interfaces;
 
 
+// Domain layer usings
+global using EventDrivenAuditSystem.Domain.Common;
+global using EventDrivenAuditSystem.Domain.Entities;
+
+
 // Infrastructure layer usings
 global using EventDrivenAuditSystem.Infrastructure.Persistence;
